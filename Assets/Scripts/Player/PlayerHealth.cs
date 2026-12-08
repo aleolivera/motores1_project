@@ -5,24 +5,26 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour {
     [Header("Health")]
     [SerializeField] private int _maxHealth = 30;
-
-    public static event Action<int,int> OnHealthChange;
+    
+    [Header("Debug")]
+    [SerializeField] private int _health;
+    
+    public static event Action<int,int> OnHealthDamage;
+    public static event Action<int,int> OnHealthRestore;
+    
     CapsuleCollider _collider;
     SFXPlayer _sfxPlayer;
 
-    [Header("Debug")]
-    [SerializeField] private int _health;
-
     public int Health { 
-        get         { return _health; } 
-        private set { _health = value; } 
+        get             => _health; 
+        private set     => _health = value;  
     }
     public int MaxHealth {
-        get         { return _maxHealth; }
-        private set { _maxHealth = value; }
+        get             => _maxHealth; 
+        private set     => _maxHealth = value; 
     }
 
-    void Awake() { _health = _maxHealth; }
+    void Awake() => _health = _maxHealth; 
     
     private void OnEnable () {
         PlayerInteractCollider.OnHealthItemCollected += HandleHealthItemCollected;
@@ -47,16 +49,16 @@ public class PlayerHealth : MonoBehaviour {
         RestoreHealth(item.Health);
     }
 
-    public void RestoreHealth(int health) {
+    public void RestoreHealth (int health) {
         if (health < 0) return; 
         
         _health += health;
         if (_health > _maxHealth) { _health = _maxHealth; }
-        
-        OnHealthChange?.Invoke(_health, _maxHealth);
+
+        OnHealthRestore?.Invoke(_health, _maxHealth);
     }
 
-    public void DealDamage(int damage) {
+    public void DealDamage (int damage) {
         if (damage < 0) return;
         
         _health -= damage;
@@ -64,11 +66,10 @@ public class PlayerHealth : MonoBehaviour {
             _health = 0;
             PlayerDead();
         }
-
-        OnHealthChange?.Invoke(_health, _maxHealth);
+        OnHealthDamage?.Invoke(_health, _maxHealth);
     }
     
-    public void PlayerDead() {
+    public void PlayerDead () {
         gameObject.layer = 0;
         _collider.enabled = false;
 
@@ -85,7 +86,7 @@ public class PlayerHealth : MonoBehaviour {
         _collider.direction = y;
     }
 
-    public void PlayDamageSfx () => _sfxPlayer.PlaySound(1);
-    public void PlayDeadSfx () => _sfxPlayer.PlaySound(2);
+    public void PlayDamageSfx   () => _sfxPlayer.PlaySound(1);
+    public void PlayDeadSfx     () => _sfxPlayer.PlaySound(2);
     
 }

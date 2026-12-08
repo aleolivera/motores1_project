@@ -57,7 +57,7 @@ public class WifeAnimation : MonoBehaviour {
         if (_stateMachine.CurrentState == WifeMovementState.LyingDown ||
             _stateMachine.CurrentState == WifeMovementState.StandingUp) 
             return;
-        Debug.Log("WifeAnimation: PlayLyingAnimation() - State: " + _stateMachine.CurrentState);
+
         PlayIdleAnimation();
         _animator.SetTrigger(LYING_DOWN_TRIGGER_NAME);
     }

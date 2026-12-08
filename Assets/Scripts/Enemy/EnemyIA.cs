@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using TreeEditor;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -179,27 +177,41 @@ public class EnemyIA : MonoBehaviour {
             RotateToTarget();
 
             float distanceToPlayer = Vector3.Distance(transform.position, _targetPosition);
+            float halfVisionRange = _vision.Range * 0.5f;
             
             //Player en rango de vision pero muy lejos para disparar
-            if ( distanceToPlayer > _vision.Range * 0.5f 
-                && _stateMachine.State != EnemyActionState.Attacking) {
+            if ( distanceToPlayer > halfVisionRange && 
+                _stateMachine.State != EnemyActionState.Shooting && 
+                _stateMachine.State != EnemyActionState.MeleeHitting) {
+                
                 _speed = _maxSpeed;
-                MoveToTarget();
                 _stateMachine.State = EnemyActionState.Running;
+                MoveToTarget();
                 return;
             }
 
             //Player en rango de tiro
-            _stateMachine.State = EnemyActionState.Attacking;
+            //const float MELEE_ATTACK_DISTANCE = 1f;
+            if( distanceToPlayer <= halfVisionRange &&
+                distanceToPlayer > _attack.MeleeRange) {
+                
+                _stateMachine.State = EnemyActionState.Shooting;
+                StopMovement();
+                return;
+            }
+
+            //Player muy cerca para disparar
+            _stateMachine.State = EnemyActionState.MeleeHitting;
             StopMovement();
             return;
-            
-        } 
+        }
+
+        const float DISTANCE_TO_STOP = 0.3f; 
         //PLAYER fuera de rango de vision
-        if (Vector3.Distance(_targetPosition, transform.position) > 0.3f) {
+        if (Vector3.Distance(_targetPosition, transform.position) > DISTANCE_TO_STOP) {
             _speed = _maxSpeed;
-            MoveToTarget();
             _stateMachine.State = EnemyActionState.Running;
+            MoveToTarget();
         } else {
             _stateMachine.State =  EnemyActionState.Idle;
             SetDetectionState(DetectionState.Checking);

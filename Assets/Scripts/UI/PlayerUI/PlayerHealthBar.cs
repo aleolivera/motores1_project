@@ -8,11 +8,13 @@ public class PlayerHealthBar : MonoBehaviour {
     private Slider _slider;
 
     private void OnEnable () {
-        PlayerHealth.OnHealthChange += SetHealth;
+        PlayerHealth.OnHealthDamage     += SetHealth;
+        PlayerHealth.OnHealthRestore    += SetHealth;
     }
 
     private void OnDisable () {
-        PlayerHealth.OnHealthChange -= SetHealth;
+        PlayerHealth.OnHealthDamage     -= SetHealth;
+        PlayerHealth.OnHealthRestore    -= SetHealth;
     }
 
     void Start () {

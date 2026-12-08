@@ -15,7 +15,7 @@ public class Rifle : FireWeapon {
     private void Start () {
         _sfxPlayer = GetComponent<SFXPlayer>();
         if (_sfxPlayer == null) {
-            Debug.LogError("Bullet: SFXPlayer not found");
+            Debug.LogError("Rifle: SFXPlayer not found");
         }
     }
 

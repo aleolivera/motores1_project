@@ -20,7 +20,6 @@ public class NotificationUI : MonoBehaviour {
     public static bool ChangeText   { get; private set; }
     public static Color TextColor   { get; private set; }
 
-
     private void Awake () {
         Text = "";
         TextColor = Color.white;

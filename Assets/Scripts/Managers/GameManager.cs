@@ -51,8 +51,8 @@ public class GameManager : MonoBehaviour {
     }
  
     public void LevelCompleted (string sceneName, float levelTime) {
-        LevelCompletedTime = levelTime;
-        NextLevel = sceneName;
+        LevelCompletedTime  = levelTime;
+        NextLevel           = sceneName;
         SceneManager.LoadScene("Level_Completed");
     }
 
@@ -79,11 +79,9 @@ public class GameManager : MonoBehaviour {
         OnGamePaused?.Invoke(inventory);
     }
 
-    public void UnpauseGame () => GameInProgress();
-
-
-    public void LoadPreviousScene () => SceneManager.LoadScene(PreviousSceneBuildIndex);
-    private void LoadGameOver () => SceneManager.LoadScene("Game_Over");
+    public void UnpauseGame ()          => GameInProgress();
+    public void LoadPreviousScene ()    => SceneManager.LoadScene(PreviousSceneBuildIndex);
+    private void LoadGameOver ()        => SceneManager.LoadScene("Game_Over");
     public void LoadMainMenu () {
         ClearGameStadistics();
         SceneManager.LoadScene("Main_Menu");
@@ -93,9 +91,9 @@ public class GameManager : MonoBehaviour {
         SceneManager.GetActiveScene();
     }
 
-    private void IncrementAlertCount () => AlertCount++;
-    private void IncrementDeathCount () => PlayerDeathCount++;
-    private void IncrementEnemyDisableCount () => EnemyDisabledCount++;
+    private void IncrementAlertCount ()         => AlertCount++;
+    private void IncrementDeathCount ()         => PlayerDeathCount++;
+    private void IncrementEnemyDisableCount ()  => EnemyDisabledCount++;
 
     private void ClearGameStadistics () {
         PlayerDeathCount = 0;

@@ -38,8 +38,8 @@ public class LevelManager : MonoBehaviour {
         _instance = this;
     }
 
-    private void OnEnable () => PlayerStateMachine.OnStateChangedToDead += GameOver;
-    private void OnDisable () => PlayerStateMachine.OnStateChangedToDead -= GameOver;
+    private void OnEnable () => PlayerStateMachine.OnStateChangedToDead += HandlePlayerDead;
+    private void OnDisable () => PlayerStateMachine.OnStateChangedToDead -= HandlePlayerDead;
     
     void Start() {
         if (_quests == null)
@@ -72,10 +72,9 @@ public class LevelManager : MonoBehaviour {
         LevelCompleted();
     }
 
-    public void LevelCompleted () => GameManager.Instance.LevelCompleted(_nextSceneName, LevelTimeCounter);
-    public static void RestartLevel () => GameManager.Instance.RestartLevel();
-    public static void GameOver () {
-        PlayerDeaths++;
-        GameManager.Instance.GameOver();
-    }
+    public void LevelCompleted ()       => GameManager.Instance.LevelCompleted(_nextSceneName, LevelTimeCounter);
+    public static void RestartLevel ()  => GameManager.Instance.RestartLevel();
+    public static void GameOver ()      => GameManager.Instance.GameOver();
+    public static void HandlePlayerDead () => PlayerDeaths++;
+    
 }

@@ -3,24 +3,29 @@ using UnityEngine;
 
 public class EnemyAttack : MonoBehaviour {
     [Header("Attack Settings")]
-    [SerializeField] private float _attackRange = 2f;
-    [SerializeField] private Rifle _weapon;
-
-    public float AttackRange { get { return _attackRange; } }
+    [SerializeField] private FireWeapon _fireWeapon;
+    [SerializeField] private MeleeWeapon _meleeWeapon;
 
     EnemyIA _enemyIA;
+    
+    public float ShootRange => _fireWeapon.ShootRange; 
+    public float MeleeRange => _meleeWeapon.AttackRange;
+    
     void Start() {
         _enemyIA = GetComponent<EnemyIA>();
 
         if(_enemyIA == null) {
             Debug.LogWarning("EnemyAttack: EnemyIA not found");
         }
-        if(_weapon == null) {
+        if(_fireWeapon == null) {
             Debug.LogWarning("EnemyAttack: Weapon not found");
         }
     }
 
-    public void HandleAttack () {
-        _weapon.Fire();
-    }
+    public void HandleShoot ()  => _fireWeapon.Fire();
+    public void HandleKick ()   => _meleeWeapon.Hit();
+
+    public void EnableMeleeHitCollider (bool enabled) => _meleeWeapon.EnableHitCollider(enabled);
+    
+    
 }

@@ -100,6 +100,6 @@ public class PlayerAnimation : MonoBehaviour {
          else               _inventory.EnableInteractCollider(true);
     }
 
-    public void PlayGrassStepSfx() => _sound.PlaySound(0, 1f);
-    public void PlayPunchSfx() => _sound.PlaySound(4, 1f);
+    public void PlayGrassStepSfx()  => _sound.PlaySound(0, 1f);
+    public void PlayPunchSfx()      => _sound.PlaySound(4, 1f);
 }

@@ -78,7 +78,6 @@ public class WifeController : MonoBehaviour {
         _movement.Stop();
     }
     public void DisableMovement () {
-        Debug.Log("WifeController: Disable Movement()");
         IsActive = false;
         _playerRef = null;
         OnDisableMovement?.Invoke();
