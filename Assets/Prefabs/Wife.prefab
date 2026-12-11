@@ -126,6 +126,7 @@ MonoBehaviour:
   _sprintDistance: 3
   _disableDistance: 6
   _playerRef: {fileID: 0}
+  _isActive: 0
 --- !u!114 &2794852624598913874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139,7 +140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WifeMovement
   _normalSpeed: 2
-  _maxSpeed: 5
+  _maxSpeed: 3
   _speed: 0
 --- !u!114 &4907187487001580491
 MonoBehaviour:
@@ -153,8 +154,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1595a374a8a7f7941b4593975fcd3b3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WifeStateMachine
-  _state: 0
   _defaultState: 5
+  _state: 0
 --- !u!114 &5235181427112911419
 MonoBehaviour:
   m_ObjectHideFlags: 0
