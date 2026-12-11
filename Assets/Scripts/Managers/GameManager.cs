@@ -1,19 +1,13 @@
-using NUnit.Framework;
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public enum GameState { InProgress, GameOver, OnPause }
 public class GameManager : MonoBehaviour {
     private static GameManager _instance;
+    public static GameManager Instance { get => _instance; }
     private GameState _state = GameState.InProgress;
-
-    public static GameManager Instance {  get { return _instance; } }
-    public GameState State {
-        get { return _state; }
-        private set { _state = value; }
-    }
+    public GameState State { get => _state; private set => _state = value; }
     public int PreviousSceneBuildIndex { get; private set; }
 
     // -------------- EVENTS
@@ -25,7 +19,7 @@ public class GameManager : MonoBehaviour {
     public int PlayerDeathCount     { get; private set; }
     public int EnemyDisabledCount   { get; private set; }
     public int AlertCount           { get; private set; }
-    public float LevelCompletedTime {  get; private set; }
+    public float LevelCompletedTime { get; private set; }
     public string NextLevel         { get; private set; }
 
 

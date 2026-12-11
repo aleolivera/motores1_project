@@ -6,11 +6,12 @@ public class PlayerInventory : MonoBehaviour {
     [Header("Inventory")]
     private Dictionary<int, QuestItem> _questItems  = new Dictionary<int, QuestItem>();
     private Dictionary<int, KeyItem> _keyItems      = new Dictionary<int, KeyItem>();
-
-    public Dictionary<int,QuestItem> QuestItems { get { return _questItems; } }
-    public Dictionary<int,KeyItem> KeyItems     { get { return _keyItems; } }
+    public Dictionary<int,QuestItem> QuestItems => _questItems;  
+    public Dictionary<int,KeyItem> KeyItems     => _keyItems;
+    
     public static event Action<Item> OnItemCollected;
     public static event Action<Lock> OnLockOpened;
+    
     PlayerInteractCollider _interactCollider;
 
     private void OnEnable () {
@@ -32,16 +33,13 @@ public class PlayerInventory : MonoBehaviour {
     }
 
     public bool HasQuestItem(int key) => _questItems.ContainsKey(key);
-    
     public void RemoveQuestItem(int key) => _questItems.Remove(key);
-    
     public void AddQuestItem(QuestItem item) {
         if (item == null) return;
 
         _questItems .Add(item.Id, item);
         OnItemCollected?.Invoke(item);
     }
-
     public void RetrieveQuestItem (QuestGiver quest) {
         if (quest.IsQuestCompleted) return;
         
@@ -63,14 +61,12 @@ public class PlayerInventory : MonoBehaviour {
 
     public bool HasKeyItem (int key) => _keyItems.ContainsKey(key);
     public bool RemoveKeyItem (int key) => _keyItems.Remove(key);
-    
     public void AddKeyItem (KeyItem item) {
         if (item == null) return;
 
         _keyItems.Add(item.Id, item);
         OnItemCollected?.Invoke(item);
     }
-
     public void RetrieveKeyItem (Lock loc) {
         if (loc == null || loc.IsOpened) return;
 
@@ -87,7 +83,6 @@ public class PlayerInventory : MonoBehaviour {
             RemoveKeyItem(item.Id);
         }
     }
-
     public void EnableInteractCollider (bool enabled) => _interactCollider.ColliderEnable = enabled;
 
     private void OnControllerColliderHit (ControllerColliderHit hit) {
