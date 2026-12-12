@@ -9,7 +9,5 @@ public class QuestItem : Item {
             Debug.LogError("QuestItem: SFXPlayer not found");
         }
     }
-
     public void PlayQuestItemCollectedSfx () => _sfxPlayer.PlaySound(0, 1f);
-    
 }

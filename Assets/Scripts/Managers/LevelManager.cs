@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public enum LevelState { InProgress, PlayingCinematic }
 public class LevelManager : MonoBehaviour {
     private static LevelManager _instance;
+    public static LevelManager Instance { get => _instance; }
     
     [Header("Quest Givers")]
     [SerializeField] private List<Quest> _quests = new List<Quest>();
@@ -15,19 +16,14 @@ public class LevelManager : MonoBehaviour {
     private LevelState _state;
     
     //PROPERTIES
-    public static LevelManager Instance { get { return _instance; } }
     public int SceneBuildIndex      { get; set; }
     public float LevelTimeCounter   { get; private set; }
     public static int PlayerDeaths  { get; private set; }
-    public LevelState State { 
-        get { return _state; } 
-        private set { _state = value; } 
-    }
+    public LevelState State         { get => _state;  private set => _state = value; } 
     
     //EVENTS
     public static event Action<List<Quest>> OnLevelStart;
     public static event Action<List<Quest>,int> OnQuestCompleted;
-
 
     //MONOBEHAVIOUR METHODS
     private void Awake() {
@@ -72,9 +68,8 @@ public class LevelManager : MonoBehaviour {
         LevelCompleted();
     }
 
-    public void LevelCompleted ()       => GameManager.Instance.LevelCompleted(_nextSceneName, LevelTimeCounter);
-    public static void RestartLevel ()  => GameManager.Instance.RestartLevel();
-    public static void GameOver ()      => GameManager.Instance.GameOver();
-    public static void HandlePlayerDead () => PlayerDeaths++;
-    
+    public void LevelCompleted ()           => GameManager.Instance.LevelCompleted(_nextSceneName, LevelTimeCounter);
+    public static void RestartLevel ()      => GameManager.Instance.RestartLevel();
+    public static void GameOver ()          => GameManager.Instance.GameOver();
+    public static void HandlePlayerDead ()  => PlayerDeaths++;
 }

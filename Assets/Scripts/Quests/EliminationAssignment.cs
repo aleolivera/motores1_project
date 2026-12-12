@@ -44,7 +44,6 @@ public class EliminationAssignment : Quest {
                 spawnItem = node.Value.transform;
                 _enemyLinkedList.Remove(node);
             }
-
             node = next;
         }
 
