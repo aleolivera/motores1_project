@@ -1,10 +1,7 @@
-using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
-using System.Linq;
-using System;
 public class PausePanelUI : MonoBehaviour {
     [SerializeField] private GameObject _panel;
     [SerializeField] private Image _itemImage;

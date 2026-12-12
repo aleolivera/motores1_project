@@ -22,8 +22,6 @@ public class GameManager : MonoBehaviour {
     public float LevelCompletedTime { get; private set; }
     public string NextLevel         { get; private set; }
 
-
-
     private void Awake () {
         if(_instance == null) {
             _instance = this;
@@ -52,7 +50,6 @@ public class GameManager : MonoBehaviour {
 
     public void LoadNextScene () => SceneManager.LoadScene(NextLevel);
     
-
     public void GameOver () {
         State = GameState.GameOver;
         OnGameOver?.Invoke();
@@ -84,11 +81,9 @@ public class GameManager : MonoBehaviour {
         ClearGameStadistics();
         SceneManager.GetActiveScene();
     }
-
     private void IncrementAlertCount ()         => AlertCount++;
     private void IncrementDeathCount ()         => PlayerDeathCount++;
     private void IncrementEnemyDisableCount ()  => EnemyDisabledCount++;
-
     private void ClearGameStadistics () {
         PlayerDeathCount = 0;
         EnemyDisabledCount = 0;
